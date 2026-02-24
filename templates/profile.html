@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Pengguna</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <style>
+        /* Tambahkan CSS langsung untuk styling mirip Instagram */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fafafa;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+            background-color: #fff;
+            border: 1px solid #dbdbdb;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #dbdbdb;
+        }
+
+        .profile-info {
+            display: flex;
+            align-items: center;
+        }
+
+        .profile-info img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 20px;
+        }
+
+        .profile-info h2 {
+            font-size: 18px;
+            color: #333;
+            margin: 0;
+        }
+
+        .profile-stats {
+            display: flex;
+            justify-content: space-around;
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid #dbdbdb;
+        }
+
+        .profile-stats div {
+            font-size: 14px;
+            color: #555;
+        }
+
+        .profile-stats div span {
+            font-weight: bold;
+            font-size: 16px;
+            color: #333;
+        }
+
+        .footer {
+            padding: 15px;
+            text-align: center;
+        }
+
+        .footer a {
+            text-decoration: none;
+            color: #0095f6;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="profile-info">
+                <!-- Foto profil, gunakan placeholder jika tidak ada -->
+                <img src="{{ url_for('static', filename='profile_placeholder.jpg') }}" alt="Foto Profil">
+                <div>
+                    <h2>{{ user[0] }}</h2> <!-- Nama pengguna -->
+                    <p style="font-size: 12px; color: #777;">Bergabung sejak {{ user[3] }}</p> <!-- Tanggal bergabung -->
+                </div>
+            </div>
+        </div>
+        <div class="profile-stats">
+            <div>
+                <span>{{ posts_count }}</span>
+                <p>Posting</p>
+            </div>
+            <div>
+                <span>{{ comments_count }}</span>
+                <p>Komentar</p>
+            </div>
+            <div>
+                <span>0</span>
+                <p>Pengikut</p> <!-- Bisa ditambahkan nanti -->
+            </div>
+            <div>
+                <span>0</span>
+                <p>Diikuti</p> <!-- Bisa ditambahkan nanti -->
+            </div>
+        </div>
+        <div class="footer">
+            <a href="{{ url_for('user_home') }}">Kembali ke Beranda</a>
+        </div>
+    </div>
+</body>
+</html>
